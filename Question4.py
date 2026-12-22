@@ -305,29 +305,40 @@ def add_walking_person(x, y):
     return person
 
 
-def add_sitting_person(x, y):
-    """Create a seated person beside the first house."""
+def add_standing_person(x, y):
+    """Create a person standing still beside the house."""
     person = Layer()
 
-    head = Circle(12, Point(0, -36))
+    head = Circle(12, Point(0, -38))
     head.setFillColor('peachpuff')
     head.setBorderColor('black')
     person.add(head)
 
-    body = Rectangle(22, 32, Point(0, -10))
+    body = Rectangle(22, 34, Point(0, -12))
     body.setFillColor('purple')
+    body.setBorderColor('black')
     person.add(body)
 
-    # Legs extend forward to suggest a seated pose.
-    leg1 = Path(Point(-5, 4), Point(18, 12))
-    leg1.setBorderColor('black')
-    leg1.setBorderWidth(4)
-    person.add(leg1)
+    # Straight legs and relaxed arms create a still, upright pose.
+    left_leg = Path(Point(-5, 5), Point(-6, 27))
+    left_leg.setBorderColor('black')
+    left_leg.setBorderWidth(4)
+    person.add(left_leg)
 
-    leg2 = Path(Point(5, 4), Point(25, 20))
-    leg2.setBorderColor('black')
-    leg2.setBorderWidth(4)
-    person.add(leg2)
+    right_leg = Path(Point(5, 5), Point(6, 27))
+    right_leg.setBorderColor('black')
+    right_leg.setBorderWidth(4)
+    person.add(right_leg)
+
+    left_arm = Path(Point(-10, -22), Point(-17, 1))
+    left_arm.setBorderColor('black')
+    left_arm.setBorderWidth(3)
+    person.add(left_arm)
+
+    right_arm = Path(Point(10, -22), Point(17, 1))
+    right_arm.setBorderColor('black')
+    right_arm.setBorderWidth(3)
+    person.add(right_arm)
 
     person.move(x, y)
     person.setDepth(24)
@@ -335,36 +346,8 @@ def add_sitting_person(x, y):
     return person
 
 
-def add_bench(x, y):
-    """Create a small wooden bench behind the seated person."""
-    bench = Layer()
-
-    back = Rectangle(8, 42, Point(-31, -21))
-    back.setFillColor('saddlebrown')
-    back.setBorderColor('black')
-    bench.add(back)
-
-    seat = Rectangle(76, 8, Point(0, 0))
-    seat.setFillColor('peru')
-    seat.setBorderColor('saddlebrown')
-    bench.add(seat)
-
-    for leg_x in [-27, 27]:
-        leg = Rectangle(7, 25, Point(leg_x, 15))
-        leg.setFillColor('saddlebrown')
-        leg.setBorderColor('saddlebrown')
-        bench.add(leg)
-
-    bench.move(x, y)
-    bench.setDepth(26)
-    village.add(bench)
-    return bench
-
-
-# Place the bench first so the seated person appears in front of it.
-bench = add_bench(300, 411)
 walker = add_walking_person(340, 485)
-sitter = add_sitting_person(300, 405)
+stander = add_standing_person(300, 405)
 
 
 # --------------------------------------------------
