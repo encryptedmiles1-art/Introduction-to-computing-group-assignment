@@ -170,24 +170,70 @@ def add_cloud(x, y, size):
 
 
 def add_bird(x, y, size):
-    """Create a simple flying bird using two lines."""
+    """Create a recognizable flying bird with a body, head, beak, tail and wings."""
     bird = Layer()
 
-    wing_left = Path(
-        Point(-15 * size, 5 * size),
-        Point(0, -8 * size)
+    # Main body
+    body = Polygon(
+        Point(-13 * size, 1 * size),
+        Point(-5 * size, -5 * size),
+        Point(7 * size, -4 * size),
+        Point(15 * size, 1 * size),
+        Point(6 * size, 6 * size),
+        Point(-7 * size, 6 * size)
     )
+    body.setFillColor('black')
+    body.setBorderColor('black')
+    bird.add(body)
+
+    # Head and beak
+    head = Circle(5 * size, Point(10 * size, -5 * size))
+    head.setFillColor('black')
+    head.setBorderColor('black')
+    bird.add(head)
+
+    beak = Polygon(
+        Point(14 * size, -6 * size),
+        Point(22 * size, -3 * size),
+        Point(14 * size, -1 * size)
+    )
+    beak.setFillColor('orange')
+    beak.setBorderColor('orange')
+    bird.add(beak)
+
+    # Two broad wings, shaped like feathers rather than simple strokes
+    wing_left = Polygon(
+        Point(-3 * size, -1 * size),
+        Point(-11 * size, -15 * size),
+        Point(-5 * size, -11 * size),
+        Point(2 * size, -5 * size),
+        Point(6 * size, -1 * size)
+    )
+    wing_left.setFillColor('black')
     wing_left.setBorderColor('black')
-    wing_left.setBorderWidth(2)
     bird.add(wing_left)
 
-    wing_right = Path(
-        Point(0, -8 * size),
-        Point(15 * size, 5 * size)
+    wing_right = Polygon(
+        Point(-1 * size, 1 * size),
+        Point(-8 * size, 13 * size),
+        Point(-1 * size, 10 * size),
+        Point(7 * size, 4 * size),
+        Point(7 * size, 1 * size)
     )
+    wing_right.setFillColor('black')
     wing_right.setBorderColor('black')
-    wing_right.setBorderWidth(2)
     bird.add(wing_right)
+
+    # Small forked tail
+    tail = Polygon(
+        Point(-12 * size, 1 * size),
+        Point(-23 * size, -4 * size),
+        Point(-19 * size, 2 * size),
+        Point(-23 * size, 7 * size)
+    )
+    tail.setFillColor('black')
+    tail.setBorderColor('black')
+    bird.add(tail)
 
     bird.move(x, y)
     bird.setDepth(5)
