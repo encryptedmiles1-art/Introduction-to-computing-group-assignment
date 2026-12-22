@@ -7,6 +7,7 @@ Uses cs1graphics for the scene and time.sleep() for animation.
 
 from cs1graphics import *
 from time import sleep
+from math import sin, pi
 
 
 # --------------------------------------------------
@@ -254,7 +255,7 @@ bird3 = add_bird(560, 145, 1.1)
 # 5. SUN
 # --------------------------------------------------
 
-sun = Circle(38, Point(760, 265))
+sun = Circle(38, Point(650, 260))
 sun.setFillColor('yellow')
 sun.setBorderColor('orange')
 sun.setDepth(20)
@@ -334,6 +335,34 @@ def add_sitting_person(x, y):
     return person
 
 
+def add_bench(x, y):
+    """Create a small wooden bench behind the seated person."""
+    bench = Layer()
+
+    back = Rectangle(8, 42, Point(-31, -21))
+    back.setFillColor('saddlebrown')
+    back.setBorderColor('black')
+    bench.add(back)
+
+    seat = Rectangle(76, 8, Point(0, 0))
+    seat.setFillColor('peru')
+    seat.setBorderColor('saddlebrown')
+    bench.add(seat)
+
+    for leg_x in [-27, 27]:
+        leg = Rectangle(7, 25, Point(leg_x, 15))
+        leg.setFillColor('saddlebrown')
+        leg.setBorderColor('saddlebrown')
+        bench.add(leg)
+
+    bench.move(x, y)
+    bench.setDepth(26)
+    village.add(bench)
+    return bench
+
+
+# Place the bench first so the seated person appears in front of it.
+bench = add_bench(300, 411)
 walker = add_walking_person(340, 485)
 sitter = add_sitting_person(300, 405)
 
@@ -369,6 +398,8 @@ village.refresh()
 # the road and returns to the starting point.
 
 frame = 0
+sun_x = 650
+sun_y = 260
 
 while True:
     # Move clouds
@@ -400,12 +431,15 @@ while True:
     if frame % 420 == 0 and frame != 0:
         walker.move(-420, 0)
 
-    # Sunrise and sunset: the sun moves up, then down
-    phase = frame % 240
-    if phase < 120:
-        sun.move(0, -1.0)
-    else:
-        sun.move(0, 1.0)
+    # Sunrise and sunset: the sun follows a smooth arc
+    # from the left horizon to the right horizon.
+    progress = (frame % 500) / 499.0
+    target_sun_x = 650 + 200 * progress
+    target_sun_y = 260 - 160 * sin(pi * progress)
+
+    sun.move(target_sun_x - sun_x, target_sun_y - sun_y)
+    sun_x = target_sun_x
+    sun_y = target_sun_y
 
     village.refresh()
     sleep(0.04)
