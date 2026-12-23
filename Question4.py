@@ -203,7 +203,7 @@ bird1 = add_bird(170, 170, 1.0)
 bird2 = add_bird(360, 205, 0.8)
 bird3 = add_bird(560, 145, 1.1)
 
-sun = Circle(38, Point(650, 260))
+sun = Circle(38, Point(-40, 300))
 sun.setFillColor('yellow')
 sun.setBorderColor('orange')
 sun.setDepth(20)
@@ -300,8 +300,8 @@ village.add(title)
 village.refresh()
 
 frame = 0
-sun_x = 650
-sun_y = 260
+sun_x = -40
+sun_y = 300
 
 while True:
     cloud1.move(1.2, 0)
@@ -327,9 +327,9 @@ while True:
     walker.move(1, 0)
     if frame % 420 == 0 and frame != 0:
         walker.move(-420, 0)
-    progress = (frame % 500) / 499.0
-    target_sun_x = 650 + 200 * progress
-    target_sun_y = 260 - 160 * sin(pi * progress)
+    progress = (frame % 600) / 599.0
+    target_sun_x = -40 + 980 * progress
+    target_sun_y = 300 - 220 * sin(pi * progress)
 
     sun.move(target_sun_x - sun_x, target_sun_y - sun_y)
     sun_x = target_sun_x
