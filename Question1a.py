@@ -1,12 +1,6 @@
-# Question 1(a) - Create the potato arrangement shown in the assignment.
-# Group members' names and IDs: add all five members here before submission.
-
 from cs1robots import *
 
 create_world(avenues=10, streets=10)
-
-# The robot starts at avenue 1, street 1, facing east.
-# It carries exactly enough beepers (potatoes) to build the pattern.
 potato_stacks = [
     (2, 1, 8), (3, 1, 7), (4, 1, 6), (5, 1, 5),
     (6, 1, 4), (7, 1, 3), (8, 1, 2), (9, 1, 1),
@@ -26,25 +20,19 @@ total_potatoes = sum(amount for avenue, street, amount in potato_stacks)
 hubo = Robot(beepers=total_potatoes)
 hubo.set_trace("blue")
 hubo.set_pause(0.1)
-
-# Keep track of Hubo's position and direction while placing each stack.
 directions = ["east", "north", "west", "south"]
 direction = 0
 avenue, street = 1, 1
 
-
 def turn_to(new_direction):
-    """Turn Hubo to face the requested direction."""
-    global direction
+global direction
     target = directions.index(new_direction)
     while direction != target:
         hubo.turn_left()
         direction = (direction + 1) % 4
 
-
 def move_to(target_avenue, target_street):
-    """Move Hubo to a given avenue and street."""
-    global avenue, street
+global avenue, street
 
     if avenue < target_avenue:
         turn_to("east")
@@ -67,13 +55,8 @@ def move_to(target_avenue, target_street):
         while street > target_street:
             hubo.move()
             street -= 1
-
-
-# Visit each marked intersection and place the required number of potatoes.
 for target_avenue, target_street, amount in potato_stacks:
     move_to(target_avenue, target_street)
     for i in range(amount):
         hubo.drop_beeper()
-
-# Return Hubo to the lower-left starting intersection.
 move_to(1, 1)
