@@ -1,26 +1,12 @@
-"""
-Question 4 - Animated Village
-Introduction to Computing group assignment
-
-Uses cs1graphics for the scene and time.sleep() for animation.
-"""
-
 from cs1graphics import *
 from time import sleep
 from math import sin, pi
-
-
-# --------------------------------------------------
-# 1. CANVAS AND BACKGROUND
-# --------------------------------------------------
 
 WIDTH = 900
 HEIGHT = 600
 
 village = Canvas(WIDTH, HEIGHT, 'lightSkyBlue', 'Animated Village')
 village.setAutoRefresh(False)
-
-# Distant hills
 hill_back = Polygon(
     Point(0, 300), Point(150, 155), Point(310, 300),
     Point(0, 300)
@@ -38,8 +24,6 @@ hill_front.setFillColor('forestGreen')
 hill_front.setBorderColor('forestGreen')
 hill_front.setDepth(89)
 village.add(hill_front)
-
-# Lawn and road
 lawn = Rectangle(WIDTH, 300, Point(WIDTH / 2, 450))
 lawn.setFillColor('limeGreen')
 lawn.setBorderColor('limeGreen')
@@ -59,14 +43,8 @@ for x in range(25, WIDTH, 110):
     dash.setDepth(69)
     village.add(dash)
 
-
-# --------------------------------------------------
-# 2. REUSABLE HOUSE FUNCTION
-# --------------------------------------------------
-
 def add_house(x, y, size):
-    """Create a house and place it at (x, y)."""
-    house = Layer()
+house = Layer()
 
     body = Rectangle(130 * size, 105 * size, Point(0, 0))
     body.setFillColor('wheat')
@@ -104,18 +82,11 @@ def add_house(x, y, size):
     village.add(house)
     return house
 
-
 add_house(220, 345, 1.0)
 add_house(665, 350, 0.82)
 
-
-# --------------------------------------------------
-# 3. REUSABLE TREE FUNCTION
-# --------------------------------------------------
-
 def add_tree(x, y, size):
-    """Create a tree from a trunk and three leafy circles."""
-    tree = Layer()
+tree = Layer()
 
     trunk = Rectangle(22 * size, 75 * size, Point(0, 0))
     trunk.setFillColor('saddlebrown')
@@ -142,19 +113,12 @@ def add_tree(x, y, size):
     village.add(tree)
     return tree
 
-
 add_tree(75, 385, 1.0)
 add_tree(470, 385, 0.85)
 add_tree(835, 385, 1.05)
 
-
-# --------------------------------------------------
-# 4. CLOUDS AND BIRDS
-# --------------------------------------------------
-
 def add_cloud(x, y, size):
-    """Create a cloud from overlapping white circles."""
-    cloud = Layer()
+cloud = Layer()
 
     for radius, cx, cy in [
         (23, 0, 5), (30, 27, -8), (25, 57, 4), (20, 30, 10)
@@ -169,12 +133,8 @@ def add_cloud(x, y, size):
     village.add(cloud)
     return cloud
 
-
 def add_bird(x, y, size):
-    """Create a recognizable flying bird with a body, head, beak, tail and wings."""
-    bird = Layer()
-
-    # Main body
+bird = Layer()
     body = Polygon(
         Point(-13 * size, 1 * size),
         Point(-5 * size, -5 * size),
@@ -186,8 +146,6 @@ def add_bird(x, y, size):
     body.setFillColor('black')
     body.setBorderColor('black')
     bird.add(body)
-
-    # Head and beak
     head = Circle(5 * size, Point(10 * size, -5 * size))
     head.setFillColor('black')
     head.setBorderColor('black')
@@ -201,8 +159,6 @@ def add_bird(x, y, size):
     beak.setFillColor('orange')
     beak.setBorderColor('orange')
     bird.add(beak)
-
-    # Two broad wings, shaped like feathers rather than simple strokes
     wing_left = Polygon(
         Point(-3 * size, -1 * size),
         Point(-11 * size, -15 * size),
@@ -224,8 +180,6 @@ def add_bird(x, y, size):
     wing_right.setFillColor('black')
     wing_right.setBorderColor('black')
     bird.add(wing_right)
-
-    # Small forked tail
     tail = Polygon(
         Point(-12 * size, 1 * size),
         Point(-23 * size, -4 * size),
@@ -241,7 +195,6 @@ def add_bird(x, y, size):
     village.add(bird)
     return bird
 
-
 cloud1 = add_cloud(90, 85, 1.0)
 cloud2 = add_cloud(390, 125, 0.8)
 cloud3 = add_cloud(690, 75, 1.1)
@@ -250,25 +203,14 @@ bird1 = add_bird(170, 170, 1.0)
 bird2 = add_bird(360, 205, 0.8)
 bird3 = add_bird(560, 145, 1.1)
 
-
-# --------------------------------------------------
-# 5. SUN
-# --------------------------------------------------
-
 sun = Circle(38, Point(650, 260))
 sun.setFillColor('yellow')
 sun.setBorderColor('orange')
 sun.setDepth(20)
 village.add(sun)
 
-
-# --------------------------------------------------
-# 6. PEOPLE
-# --------------------------------------------------
-
 def add_walking_person(x, y):
-    """Create a simple person who can be moved as one layer."""
-    person = Layer()
+person = Layer()
 
     head = Circle(12, Point(0, -38))
     head.setFillColor('peachpuff')
@@ -304,10 +246,8 @@ def add_walking_person(x, y):
     village.add(person)
     return person
 
-
 def add_standing_person(x, y):
-    """Create a person standing still beside the house."""
-    person = Layer()
+person = Layer()
 
     head = Circle(12, Point(0, -38))
     head.setFillColor('peachpuff')
@@ -318,8 +258,6 @@ def add_standing_person(x, y):
     body.setFillColor('purple')
     body.setBorderColor('black')
     person.add(body)
-
-    # Straight legs and relaxed arms create a still, upright pose.
     left_leg = Path(Point(-5, 5), Point(-6, 27))
     left_leg.setBorderColor('black')
     left_leg.setBorderWidth(4)
@@ -345,24 +283,14 @@ def add_standing_person(x, y):
     village.add(person)
     return person
 
-
 walker = add_walking_person(340, 485)
 stander = add_standing_person(300, 405)
-
-
-# --------------------------------------------------
-# 7. SMALL DECORATIVE DETAILS
-# --------------------------------------------------
-
-# Flowers along the lawn
 for x in range(35, WIDTH, 75):
     flower = Circle(5, Point(x, 570))
     flower.setFillColor('hotPink')
     flower.setBorderColor('hotPink')
     flower.setDepth(30)
     village.add(flower)
-
-# Village title
 title = Text('A Beautiful Village', 22, Point(450, 25))
 title.setFontColor('darkBlue')
 title.setDepth(0)
@@ -370,22 +298,11 @@ village.add(title)
 
 village.refresh()
 
-
-# --------------------------------------------------
-# 8. ANIMATION
-# --------------------------------------------------
-
-# Clouds and birds travel across the sky and return
-# when they reach the right edge. The sun rises and
-# sets repeatedly. The walking person moves along
-# the road and returns to the starting point.
-
 frame = 0
 sun_x = 650
 sun_y = 260
 
 while True:
-    # Move clouds
     cloud1.move(1.2, 0)
     cloud2.move(0.9, 0)
     cloud3.move(1.4, 0)
@@ -396,8 +313,6 @@ while True:
         cloud2.move(-900, 0)
     if frame % 650 == 0 and frame != 0:
         cloud3.move(-900, 0)
-
-    # Move flying birds
     bird1.move(2.0, 0)
     bird2.move(1.6, 0)
     bird3.move(2.3, 0)
@@ -408,14 +323,9 @@ while True:
         bird2.move(-900, 0)
     if frame % 400 == 0 and frame != 0:
         bird3.move(-900, 0)
-
-    # Move the person along the road, then restart
     walker.move(1, 0)
     if frame % 420 == 0 and frame != 0:
         walker.move(-420, 0)
-
-    # Sunrise and sunset: the sun follows a smooth arc
-    # from the left horizon to the right horizon.
     progress = (frame % 500) / 499.0
     target_sun_x = 650 + 200 * progress
     target_sun_y = 260 - 160 * sin(pi * progress)
