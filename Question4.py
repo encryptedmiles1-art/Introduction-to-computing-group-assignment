@@ -44,7 +44,7 @@ for x in range(25, WIDTH, 110):
     village.add(dash)
 
 def add_house(x, y, size):
-house = Layer()
+    house = Layer()
 
     body = Rectangle(130 * size, 105 * size, Point(0, 0))
     body.setFillColor('wheat')
@@ -86,7 +86,7 @@ add_house(220, 345, 1.0)
 add_house(665, 350, 0.82)
 
 def add_tree(x, y, size):
-tree = Layer()
+    tree = Layer()
 
     trunk = Rectangle(22 * size, 75 * size, Point(0, 0))
     trunk.setFillColor('saddlebrown')
@@ -118,7 +118,7 @@ add_tree(470, 385, 0.85)
 add_tree(835, 385, 1.05)
 
 def add_cloud(x, y, size):
-cloud = Layer()
+    cloud = Layer()
 
     for radius, cx, cy in [
         (23, 0, 5), (30, 27, -8), (25, 57, 4), (20, 30, 10)
@@ -134,7 +134,7 @@ cloud = Layer()
     return cloud
 
 def add_bird(x, y, size):
-bird = Layer()
+    bird = Layer()
     body = Polygon(
         Point(-13 * size, 1 * size),
         Point(-5 * size, -5 * size),
@@ -210,7 +210,7 @@ sun.setDepth(20)
 village.add(sun)
 
 def add_walking_person(x, y):
-person = Layer()
+    person = Layer()
 
     head = Circle(12, Point(0, -38))
     head.setFillColor('peachpuff')
@@ -246,34 +246,35 @@ person = Layer()
     village.add(person)
     return person
 
-def add_standing_person(x, y):
-person = Layer()
+def add_sitting_person(x, y):
+    person = Layer()
 
-    head = Circle(12, Point(0, -38))
+    head = Circle(12, Point(0, -30))
     head.setFillColor('peachpuff')
     head.setBorderColor('black')
     person.add(head)
 
-    body = Rectangle(22, 34, Point(0, -12))
+    body = Rectangle(22, 30, Point(0, -2))
     body.setFillColor('purple')
     body.setBorderColor('black')
     person.add(body)
-    left_leg = Path(Point(-5, 5), Point(-6, 27))
+
+    left_leg = Path(Point(-5, 12), Point(-24, 12), Point(-24, 28))
     left_leg.setBorderColor('black')
     left_leg.setBorderWidth(4)
     person.add(left_leg)
 
-    right_leg = Path(Point(5, 5), Point(6, 27))
+    right_leg = Path(Point(5, 12), Point(23, 12), Point(23, 28))
     right_leg.setBorderColor('black')
     right_leg.setBorderWidth(4)
     person.add(right_leg)
 
-    left_arm = Path(Point(-10, -22), Point(-17, 1))
+    left_arm = Path(Point(-10, -13), Point(-18, 5))
     left_arm.setBorderColor('black')
     left_arm.setBorderWidth(3)
     person.add(left_arm)
 
-    right_arm = Path(Point(10, -22), Point(17, 1))
+    right_arm = Path(Point(10, -13), Point(18, 5))
     right_arm.setBorderColor('black')
     right_arm.setBorderWidth(3)
     person.add(right_arm)
@@ -284,7 +285,7 @@ person = Layer()
     return person
 
 walker = add_walking_person(340, 485)
-stander = add_standing_person(300, 405)
+sitter = add_sitting_person(300, 405)
 for x in range(35, WIDTH, 75):
     flower = Circle(5, Point(x, 570))
     flower.setFillColor('hotPink')
