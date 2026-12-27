@@ -1,10 +1,10 @@
 from cs1robots import *
 
-load_world('C:\\Python27\\worlds\\harvest3.wld')
+load_world("harvest3.wld")
 
 
 def turn_right(robot):
-    for i in range(3):
+    for _ in range(3):
         robot.turn_left()
 
 
@@ -14,7 +14,6 @@ def pick_if_present(robot):
 
 
 def harvest_row(robot):
-    # Each harvesting row runs from avenue 2 to avenue 7.
     for step in range(6):
         pick_if_present(robot)
         if step < 5:
@@ -22,7 +21,6 @@ def harvest_row(robot):
 
 
 def move_to_next_row(robot, facing_east):
-    # Move one street north and face the opposite direction.
     if facing_east:
         robot.turn_left()
         robot.move()
@@ -36,14 +34,11 @@ def move_to_next_row(robot, facing_east):
 def harvest_half(robot, row_count, facing_east):
     for row in range(row_count):
         harvest_row(robot)
-
         if row < row_count - 1:
             move_to_next_row(robot, facing_east)
             facing_east = not facing_east
 
 
-# The 6 harvesting streets are divided between the two robots.
-# Hubo handles streets 1-3, while Ami handles streets 4-6.
 hubo = Robot(avenue=2, street=1, orientation="E")
 ami = Robot(avenue=7, street=4, orientation="W")
 
