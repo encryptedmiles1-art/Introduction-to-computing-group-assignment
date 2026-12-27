@@ -295,6 +295,7 @@ for x in range(35, WIDTH, 75):
 title = Text('A Beautiful Village', 22, Point(450, 25))
 title.setFontColor('darkBlue')
 title.setDepth(0)
+title.scale(1.1)
 village.add(title)
 
 village.refresh()
