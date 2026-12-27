@@ -60,7 +60,7 @@ def move_to(target_avenue, target_street):
 
 for target_avenue, target_street, amount in potato_stacks:
     move_to(target_avenue, target_street)
-    for i in range(amount):
+    for _ in range(amount):
         hubo.drop_beeper()
 
 move_to(1, 1)
