@@ -259,12 +259,12 @@ def add_sitting_person(x, y):
     body.setBorderColor('black')
     person.add(body)
 
-    left_leg = Path(Point(-5, 12), Point(-24, 12), Point(-24, 28))
+    left_leg = Path(Point(-5, 12), Point(-15, 20), Point(-15, 29))
     left_leg.setBorderColor('black')
     left_leg.setBorderWidth(4)
     person.add(left_leg)
 
-    right_leg = Path(Point(5, 12), Point(23, 12), Point(23, 28))
+    right_leg = Path(Point(5, 12), Point(13, 20), Point(13, 29))
     right_leg.setBorderColor('black')
     right_leg.setBorderWidth(4)
     person.add(right_leg)
