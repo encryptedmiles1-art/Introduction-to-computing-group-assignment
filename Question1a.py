@@ -14,23 +14,22 @@ def turn_right():
     for _ in range(3):
         hubo.turn_left()
 
-# Bottom row: start at avenue 1 and place 9 down to 1.
+# Bottom row: place 9 down to 1 from left to right.
 drop_stack(9)
 for amount in range(8, 0, -1):
     hubo.move()
     drop_stack(amount)
 
-# Return to the starting avenue, then move one street north.
-for _ in range(8):
-    turn_right()
-    hubo.move()
-    turn_right()
-    break
-
+# Return to avenue 1, then move one street north.
 hubo.turn_left()
+hubo.turn_left()
+for _ in range(8):
+    hubo.move()
+
+turn_right()
 hubo.move()
 
-# Cross the second street without dropping beepers.
+# Cross street 2 to avenue 9 without dropping beepers.
 turn_right()
 for _ in range(8):
     hubo.move()
@@ -42,7 +41,7 @@ for amount in range(7, 0, -1):
     hubo.move()
     drop_stack(amount)
 
-# Top row: move from avenue 9 back to avenue 1, placing 8 down to 1.
+# Top row: place 8 down to 1 from right to left.
 hubo.turn_left()
 for amount in range(8, 0, -1):
     hubo.move()
