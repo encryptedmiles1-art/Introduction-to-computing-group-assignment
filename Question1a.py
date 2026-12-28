@@ -1,6 +1,6 @@
 # Group Members:
 # 1. Milion Demeke - UID: UGR/42788/19
-# 2. Alferid A/rahim - UID: 41929/19
+# 2. Alferid A/rahim - UID: UGR/41929/19
 # 3. Tena Gashaw - UID: UGR/42279/19
 # 4. Wengelawit Mulugeta - UID: UGR/43494/19
 # 5. Naol Worku - UID: UGR/43227/19
