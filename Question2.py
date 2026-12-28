@@ -44,8 +44,8 @@ ami = Robot(avenue=7, street=4, orientation="W")
 
 hubo.set_trace("blue")
 ami.set_trace("red")
-hubo.set_pause(0.1)
-ami.set_pause(0.1)
+hubo.set_pause(0.2)
+ami.set_pause(0.2)
 
 harvest_half(hubo, 3, True)
 harvest_half(ami, 3, False)
