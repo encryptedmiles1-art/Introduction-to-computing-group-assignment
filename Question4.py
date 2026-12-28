@@ -305,15 +305,15 @@ sun_x = -40
 sun_y = 300
 
 while True:
-    cloud1.move(1.2, 0)
-    cloud2.move(0.9, 0)
-    cloud3.move(1.4, 0)
+    cloud1.move(0.3, 0)
+    cloud2.move(0.225, 0)
+    cloud3.move(0.35, 0)
 
-    if frame % 750 == 0 and frame != 0:
+    if frame % 3000 == 0 and frame != 0:
         cloud1.move(-900, 0)
-    if frame % 1000 == 0 and frame != 0:
+    if frame % 4000 == 0 and frame != 0:
         cloud2.move(-900, 0)
-    if frame % 650 == 0 and frame != 0:
+    if frame % 2572 == 0 and frame != 0:
         cloud3.move(-900, 0)
     bird1.move(2.0, 0)
     bird2.move(1.6, 0)
@@ -328,7 +328,7 @@ while True:
     walker.move(1, 0)
     if frame % 420 == 0 and frame != 0:
         walker.move(-420, 0)
-    progress = (frame % 600) / 599.0
+    progress = (frame % 2400) / 2399.0
     target_sun_x = -40 + 980 * progress
     target_sun_y = 300 - 220 * sin(pi * progress)
 
