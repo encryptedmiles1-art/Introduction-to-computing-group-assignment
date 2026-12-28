@@ -4,6 +4,7 @@
 # 3. Tena Gashaw - UID: UGR/42279/19
 # 4. Wengelawit Mulugeta - UID: UGR/43494/19
 # 5. Naol Worku - UID: UGR/43227/19
+# 6. Yohannes Mulugeta - UID: UGR/43311/19
 
 from cs1robots import *
 
