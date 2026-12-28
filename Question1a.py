@@ -17,7 +17,7 @@ potato_stacks = [
 total_potatoes = sum(amount for avenue, street, amount in potato_stacks)
 hubo = Robot(beepers=total_potatoes)
 hubo.set_trace("blue")
-hubo.set_pause(0.1)
+hubo.set_pause(0.5)
 
 directions = ["east", "north", "west", "south"]
 direction = 0
